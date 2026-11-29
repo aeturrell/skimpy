@@ -1232,3 +1232,21 @@ def test_column_of_only_infinite_values_is_summarised() -> None:
     numbers = skim_get_data(pd.DataFrame({"x": [np.inf, -np.inf, np.inf]}))["number"]
     assert numbers["hist"]["x"].strip() == ""
     skim(pd.DataFrame({"x": [np.inf, 1.0], "y": [2.0, -np.inf]}))
+
+
+def test_scientific_notation_exponents_are_preserved() -> None:
+    """Trailing zeros in scientific-notation exponents are not stripped on display."""
+    df = pd.DataFrame(
+        {
+            "small": [1e-10, 2e-10, 3e-10],
+            "large": [1e20, 2e20, 3e20],
+            "tiny": [1e-100, 2e-100, 3e-100],
+            "whole": [10.0, 20.0, 30.0],
+        }
+    )
+    text = _rendered_text(df)
+    for expected in ["2e-10", "1.5e-10", "2e+20", "1.5e+20", "2e-100", "1.5e-100"]:
+        assert expected in text, expected
+    # Whole-number floats still drop their trailing ".0"
+    assert "20.0" not in text
+    assert "20" in text
