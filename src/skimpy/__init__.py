@@ -289,21 +289,6 @@ def _compute_column_widths(df: pd.DataFrame) -> list[int]:
     return widths
 
 
-def _format_float(value: float | np.floating[Any]) -> str:
-    """Format a float for display without trimming scientific-notation exponents.
-
-    Args:
-        value (float | np.floating[Any]): A floating-point value from a summary table.
-
-    Returns:
-        str: String representation with trailing fractional zeros removed.
-    """
-    text = str(value)
-    if "." in text and "e" not in text and "E" not in text:
-        return text.rstrip("0").rstrip(".")
-    return text
-
-
 @typechecked
 def _dataframe_to_rich_table(
     table_name: str,
@@ -367,7 +352,7 @@ def _dataframe_to_rich_table(
     if DATE_COL_FIRST in df.columns or DATE_COL_LAST in df.columns:
         rows = _simplify_datetimes_in_array(rows)
     rows_list_list = [
-        [_format_float(s) if isinstance(s, (float, np.floating)) else s for s in row]
+        [f"{s:g}" if isinstance(s, (float, np.floating)) else s for s in row]
         for row in rows
     ]
     col_widths = _compute_column_widths(df)
