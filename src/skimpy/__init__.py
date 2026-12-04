@@ -352,7 +352,7 @@ def _dataframe_to_rich_table(
     if DATE_COL_FIRST in df.columns or DATE_COL_LAST in df.columns:
         rows = _simplify_datetimes_in_array(rows)
     rows_list_list = [
-        [str(s).rstrip("0").rstrip(".") if isinstance(s, float) else s for s in row]
+        [f"{s:g}" if isinstance(s, (float, np.floating)) else s for s in row]
         for row in rows
     ]
     col_widths = _compute_column_widths(df)
