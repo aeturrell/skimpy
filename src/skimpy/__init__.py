@@ -545,7 +545,7 @@ def _string_variable_summary_table(xf: pd.DataFrame) -> pd.DataFrame:
             dict(
                 zip(
                     xf.columns,
-                    [xf.loc[xf[col].str.len().idxmin(), col] for col in xf.columns],  # type: ignore
+                    [xf[col].iloc[xf[col].str.len().argmin()] for col in xf.columns],
                 )
             )
         ),
@@ -553,7 +553,7 @@ def _string_variable_summary_table(xf: pd.DataFrame) -> pd.DataFrame:
             dict(
                 zip(
                     xf.columns,
-                    [xf.loc[xf[col].str.len().idxmax(), col] for col in xf.columns],  # type: ignore
+                    [xf[col].iloc[xf[col].str.len().argmax()] for col in xf.columns],
                 )
             )
         ),
