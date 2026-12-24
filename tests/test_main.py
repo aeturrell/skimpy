@@ -514,6 +514,16 @@ def test_22a_string_summary_respects_non_default_index():
     assert result_df.loc["text", "longest"] == "zzzzzzzzzz"
 
 
+def test_22b_string_summary_with_duplicate_index():
+    """shortest/longest must be single values when index labels repeat,
+    eg after concatenating dataframes."""
+    df = pd.DataFrame({"text": ["mmm", "a", "zzzzzzzzzz", "bb"]}, dtype="string")
+    df.index = [0, 1, 0, 1]
+    result_df = _string_variable_summary_table(df)
+    assert result_df.loc["text", "shortest"] == "a"
+    assert result_df.loc["text", "longest"] == "zzzzzzzzzz"
+
+
 def test_23_bool_summary():
     """test summarising bool columns of dataframes."""
     bool_list = [
